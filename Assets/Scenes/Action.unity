@@ -659,10 +659,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -7586075698232026778, guid: a2721d4cc07e9694f81effa54e90fa3e, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1793074802767684829, guid: a2721d4cc07e9694f81effa54e90fa3e, type: 3}
       propertyPath: m_Name
       value: Coin
       objectReference: {fileID: 0}
+    - target: {fileID: 7689544168584418015, guid: a2721d4cc07e9694f81effa54e90fa3e, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1191994677}
     - target: {fileID: 8728004599110141700, guid: a2721d4cc07e9694f81effa54e90fa3e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.0132034
@@ -1163,8 +1171,8 @@ GameObject:
   - component: {fileID: 1191994677}
   - component: {fileID: 1191994681}
   m_Layer: 0
-  m_Name: Square
-  m_TagString: Untagged
+  m_Name: Player
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1182,9 +1190,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   Speed: 0
-  Score: 0
   Life: 0
-  rigBody: {fileID: 1191994678}
+  rb: {fileID: 1191994678}
   scoreText: {fileID: 932428124}
   lifeTimer: {fileID: 941877421}
 --- !u!50 &1191994678
@@ -1645,7 +1652,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0

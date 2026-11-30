@@ -5,7 +5,7 @@ using UnityEngine.VFX;
 
 public class Anticoin : MonoBehaviour
 {
-    public float Timer;
+    /* public float Timer;
     public int spawns;
     public GameObject anticoin;
 
@@ -38,5 +38,5 @@ public class Anticoin : MonoBehaviour
             Spawn();
             Timer = 4f;
         }
-    }
+    } */
 }

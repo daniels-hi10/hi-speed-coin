@@ -7,9 +7,10 @@ using Unity.VisualScripting;
 public class Player : MonoBehaviour
 {
     public float Speed;
-    public int Score;
+    public static int Score;
     public float Life;
-    public Rigidbody2D rigBody;
+
+    public Rigidbody2D rb;
     public TextMeshPro scoreText;
     public TextMeshPro lifeTimer;
 
@@ -18,7 +19,9 @@ public class Player : MonoBehaviour
     {
         Speed = 35;
         Score = 0;
-        Life = 21;
+        Life = 6;
+
+        rb = GetComponent<Rigidbody2D>();
         scoreText.text = "Score: " + Score;
         lifeTimer.text = "" + (int)Life;
     }
@@ -26,40 +29,53 @@ public class Player : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        Vector2 vel = new Vector2(0, 0);
+        KeyboardControl();
+        TimerCountdown();
+    }
+    
+    public void KeyboardControl()
+    {
+        Vector2 vel = Vector2.zero;
 
-        if (Keyboard.current.leftArrowKey.ReadValue() > 0) // going left
+        if (Keyboard.current.rightArrowKey.isPressed)
         {
-            vel.x -= Speed;
-        }
-        if (Keyboard.current.rightArrowKey.ReadValue() > 0) // going right
-        {
-            vel.x += Speed;
-        }
-        if (Keyboard.current.upArrowKey.ReadValue() > 0) // going up
-        {
-            vel.y += Speed;
-        }
-        if (Keyboard.current.downArrowKey.ReadValue() > 0) // going down
-        {
-            vel.y -= Speed;
+            vel.x = Speed;
         }
 
-        rigBody.linearVelocity = vel;
+        if (Keyboard.current.leftArrowKey.isPressed)
+        {
+            vel.x = -Speed;
+        }
 
+        if (Keyboard.current.upArrowKey.isPressed)
+        {
+            vel.y = Speed;
+        }
 
+        if (Keyboard.current.downArrowKey.isPressed)
+        {
+            vel.y = -Speed;
+        }
 
+        rb.linearVelocity = vel;
+    }
+
+    public void TimerCountdown()
+    {
         Life -= Time.deltaTime;
         lifeTimer.text = "" + (int)Life;
         if (Life <= 1) // if timer reaches 0, despawns and game over
         {
-            Despawn();
+            SceneManager.LoadScene("GameOver");
         }
     }
-    
-    private void OnCollisionEnter2D(Collision2D other)
+
+    /* private void OnTriggerEnter(Collider other)
     {
-        Coin coin = other.gameObject.GetComponent<Coin>(); // +1 point upon collecting
+        Coin coin = other.gameObject.GetComponent<Coin>();
+        if (coin = null) return;
+        coin.
+        /* Coin coin = other.gameObject.GetComponent<Coin>(); // +1 point upon collecting
         if (coin != null)
         {
             coin.GetBumped();
@@ -74,16 +90,10 @@ public class Player : MonoBehaviour
             Score--;
             UpScore();
         }
-    }
+    } */
 
-    void UpScore() // score tracker
+    public void UpScore() // score tracker
     {
         scoreText.text = "Score: " + Score;
-    }
-
-    void Despawn() // game over
-    {
-        SceneManager.LoadScene("GameOver");
-        Destroy(gameObject);
     }
 }
