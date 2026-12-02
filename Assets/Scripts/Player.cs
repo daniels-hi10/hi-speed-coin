@@ -69,6 +69,11 @@ public class Player : MonoBehaviour
             SceneManager.LoadScene("GameOver");
         }
     }
+    
+    public void UpScore() // score tracker
+    {
+        scoreText.text = "Score: " + Score;
+    }
 
     /* private void OnTriggerEnter(Collider other)
     {
@@ -91,9 +96,4 @@ public class Player : MonoBehaviour
             UpScore();
         }
     } */
-
-    public void UpScore() // score tracker
-    {
-        scoreText.text = "Score: " + Score;
-    }
 }

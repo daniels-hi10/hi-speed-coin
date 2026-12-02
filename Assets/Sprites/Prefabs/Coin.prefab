@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8728004599110141700}
   - component: {fileID: 1569292235276008848}
   - component: {fileID: -7586075698232026778}
-  - component: {fileID: 7689544168584418015}
+  - component: {fileID: -8526286877640515809}
   m_Layer: 0
   m_Name: Coin
   m_TagString: Untagged
@@ -139,7 +139,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &7689544168584418015
+--- !u!114 &-8526286877640515809
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -148,6 +148,6 @@ MonoBehaviour:
   m_GameObject: {fileID: 1793074802767684829}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0affdc9eba3dc12428cf3bedb9844b8e, type: 3}
+  m_Script: {fileID: 11500000, guid: b8d8a60f49afa4dabbf67e851e9eaf19, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Coin
+  m_EditorClassIdentifier: '::'

@@ -5,16 +5,33 @@ using UnityEngine;
 public class Coin : MonoBehaviour
 {
     public Player player;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
+    {
+        Setup();
+        
+    }
+
+    public virtual void Setup()
     {
         player = GameObject.Find("Player").GetComponent<Player>();
     }
 
     public virtual void Teleport()
     {
+        float Range = 5f;
         float Xspawn = Random.Range(-6f, 6f);
-        float Yspawn = Random.Range(-2.5f, 2.5f);
+        float Yspawn = Random.Range(-2.5f, 2.5f); 
+        float Distance = Vector2.Distance(new Vector2(Xspawn,Yspawn), player.transform.position);
+
+        while (Distance < Range)
+        {
+            Debug.Log("X: "+Time.time);
+            Xspawn = Random.Range(-6f, 6f);
+            Yspawn = Random.Range(-2.5f, 2.5f);
+            Distance = Vector2.Distance(new Vector2(Xspawn,Yspawn), player.transform.position);
+        }
         transform.position = new Vector3(Xspawn, Yspawn, 0f);
     }
 
@@ -23,22 +40,25 @@ public class Coin : MonoBehaviour
         GameObject CollidedObject = other.gameObject;
         if (CollidedObject.CompareTag("Player"))
         {
-            Teleport();
-            Player.Score++;
-            player.UpScore();
+            OnCollect();
         }
+    }
+
+    public virtual void OnCollect()
+    {
+        
     }
 }
 
 public class Antic : Coin
 {
-    public float Timer;
-    public int Spawns;
+    private float SpawnTimer;
+    private int Spawns;
     public GameObject anticoin;
 
     private void Start()
     {
-        Timer = 4f;
+        SpawnTimer = 4f;
     }
 
     public override void Teleport()
@@ -48,11 +68,11 @@ public class Antic : Coin
 
     private void Update()
     {
-        Timer -= Time.deltaTime;
-        if (Timer <= 0)
+        SpawnTimer -= Time.deltaTime;
+        if (SpawnTimer <= 0)
         {
             Spawn();
-            Timer = 4f;
+            SpawnTimer = 4f;
         }
     }
     void Spawn()
@@ -67,9 +87,10 @@ public class Antic : Coin
         GameObject CollidedObject = other.gameObject;
         if (CollidedObject.CompareTag("Player"))
         {
-            Teleport();
+            Spawn();
             Player.Score--;
             player.UpScore();
+            Debug.Log("spawn anticoin in new location");
         }
     }
 }
