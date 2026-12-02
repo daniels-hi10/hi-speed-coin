@@ -6,14 +6,15 @@ using UnityEngine.VFX;
 public class Anticoin : Coin
 {
     public float Timer;
-    public int spawns;
+    // public int spawns;
     public GameObject anticoin;
-
+    public Coin coin;
 
     public override void Setup()
     {
         base.Setup();
         Timer = 4f;
+        coin = GameObject.FindWithTag("Collectible").GetComponent<Coin>();
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -26,14 +27,30 @@ public class Anticoin : Coin
     //
     void Spawn()
     {
+        float Range = 5f;
         float Xspawn = Random.Range(-6f, 6f);
-        float Yspawn = Random.Range(-2.5f, 2.5f);
-        Instantiate(anticoin, new Vector3(Xspawn, Yspawn, 0f), Quaternion.identity);
+        float Yspawn = Random.Range(-2.5f, 2.5f); 
+        float Distance = Vector2.Distance(new Vector2(Xspawn,Yspawn), coin.transform.position);
+
+        while (Distance < Range)
+        {
+            Debug.Log("X: "+ Time.time);
+            Xspawn = Random.Range(-6f, 6f);
+            Yspawn = Random.Range(-2.5f, 2.5f);
+            Distance = Vector2.Distance(new Vector2(Xspawn,Yspawn), coin.transform.position);
+        }
+        
+        /* float Xspawn = Random.Range(-6f, 6f);
+        float Yspawn = Random.Range(-2.5f, 2.5f); */
+        Instantiate(anticoin, new Vector3(Distance, 0f), Quaternion.identity);
     }
 
     public override void OnCollect()
     {
         base.OnCollect();
+        base.Teleport();
+        Player.Score--;
+        player.UpScore();
     }
 
     void Update()
@@ -41,6 +58,7 @@ public class Anticoin : Coin
         Timer -= Time.deltaTime;
         if (Timer <= 0) 
         {
+            Spawn();
             Teleport();
             Timer = 4f;
         }

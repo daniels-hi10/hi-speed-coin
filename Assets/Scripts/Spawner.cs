@@ -13,12 +13,12 @@ public class Spawner : MonoBehaviour
 
     // Update is called once per frame
     
-    Vector2 CoinPos()
+    /* Vector2 CoinPos()
     {
         float xPos = Random.Range(-6f, 6f);
         float yPos = Random.Range(-2.5f, 2.5f);
         return new Vector2(xPos, yPos);
-    }
+    } */
 }
 
 public class CoinType

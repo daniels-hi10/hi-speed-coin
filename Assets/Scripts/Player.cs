@@ -8,7 +8,7 @@ public class Player : MonoBehaviour
 {
     public float Speed;
     public static int Score;
-    public float Life;
+    public static float Life;
 
     public Rigidbody2D rb;
     public TextMeshPro scoreText;
@@ -19,7 +19,7 @@ public class Player : MonoBehaviour
     {
         Speed = 35;
         Score = 0;
-        Life = 6;
+        Life = 16;
 
         rb = GetComponent<Rigidbody2D>();
         scoreText.text = "Score: " + Score;
