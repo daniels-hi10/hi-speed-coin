@@ -51,11 +51,11 @@ public class Coin : MonoBehaviour
 
 public class Antic : Coin
 {
-    private float SpawnTimer;
-    private int Spawns;
+    //private float SpawnTimer;
+    //private int Spawns;
     public GameObject anticoin;
 
-    private void Start()
+    /* private void Start()
     {
         SpawnTimer = 4f;
     }
@@ -73,7 +73,7 @@ public class Antic : Coin
             Spawn();
             SpawnTimer = 4f;
         }
-    }
+    } */
     void Spawn()
     {
         float Xspawn = Random.Range(-6f, 6f);

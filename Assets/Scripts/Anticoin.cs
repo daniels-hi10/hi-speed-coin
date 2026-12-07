@@ -9,11 +9,11 @@ public class Anticoin : Coin
     // public int spawns;
     public GameObject anticoin;
     public Coin coin;
-
+    
     public override void Setup()
     {
         base.Setup();
-        Timer = 4f;
+        Timer = 1.5f;
         coin = GameObject.FindWithTag("Collectible").GetComponent<Coin>();
     }
 
@@ -60,7 +60,7 @@ public class Anticoin : Coin
         {
             // Spawn();
             Teleport();
-            Timer = 4f;
+            Timer = 1.5f;
         }
     }
 }
