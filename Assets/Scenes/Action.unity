@@ -1647,6 +1647,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -8526286877640515809, guid: a2721d4cc07e9694f81effa54e90fa3e, type: 3}
+      propertyPath: m_EditorClassIdentifier
+      value: Assembly-CSharp::PointCoin
+      objectReference: {fileID: 0}
     - target: {fileID: -7586075698232026778, guid: a2721d4cc07e9694f81effa54e90fa3e, type: 3}
       propertyPath: m_IsTrigger
       value: 1
@@ -1695,7 +1699,8 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: -2862956952644106296, guid: a2721d4cc07e9694f81effa54e90fa3e, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

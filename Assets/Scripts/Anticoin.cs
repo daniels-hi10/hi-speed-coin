@@ -58,7 +58,7 @@ public class Anticoin : Coin
         Timer -= Time.deltaTime;
         if (Timer <= 0) 
         {
-            Spawn();
+            // Spawn();
             Teleport();
             Timer = 4f;
         }
