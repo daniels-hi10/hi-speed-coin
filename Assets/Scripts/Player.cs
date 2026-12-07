@@ -6,7 +6,7 @@ using Unity.VisualScripting;
 
 public class Player : MonoBehaviour
 {
-    public float Speed;
+    public static float Speed;
     public static int Score;
     public static float Life;
 

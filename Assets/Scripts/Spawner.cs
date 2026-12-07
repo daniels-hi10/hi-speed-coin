@@ -10,15 +10,6 @@ public class Spawner : MonoBehaviour
     {
         player = GameObject.Find("Player").GetComponent<Player>();
     }
-
-    // Update is called once per frame
-    
-    /* Vector2 CoinPos()
-    {
-        float xPos = Random.Range(-6f, 6f);
-        float yPos = Random.Range(-2.5f, 2.5f);
-        return new Vector2(xPos, yPos);
-    } */
 }
 
 public class CoinType
@@ -31,20 +22,51 @@ public class CoinType
     {
         
     }
-    
-    
 }
 
 public class AntiCoin : CoinType
 {
     public GameObject anticoin;
-    // private GameObject SpawnedAnticoin;
 
     public override void Setup()
     {
         anticoin = GameObject.Find("Hazard");
     }
-     /* public virtual void Spawn()
+}
+
+public class SlowCoin : CoinType
+{
+    public GameObject slowcoin;
+
+    public override void Setup()
+    {
+        slowcoin = GameObject.Find("Sloth");
+    }
+}
+
+public class TimeCoin : CoinType
+{
+    public GameObject timecoin;
+    
+    public override void Setup()
+    {
+        timecoin = GameObject.Find("TimeCoin");
+    }
+}
+
+
+/*
+    // private GameObject SpawnedAnticoin;
+    // Update is called once per frame
+    
+    /* Vector2 CoinPos()
+    {
+        float xPos = Random.Range(-6f, 6f);
+        float yPos = Random.Range(-2.5f, 2.5f);
+        return new Vector2(xPos, yPos);
+    }
+    
+    public virtual void Spawn()
     {
         if (SpawnedAnticoin != null)
         {
@@ -56,38 +78,22 @@ public class AntiCoin : CoinType
         Vector3 pos = new Vector3(xPos, yPos, 0);
         
         SpawnedAnticoin = Instantiate(anticoin, pos, Quaternion.identity); */
-        /* public virtual void Instant()
-        {
-            bool hasRanOnce = false;
-            bool hasRanTwice = false;
-            float Xspawn = Random.Range(-6f, 6f);
-            float Yspawn = Random.Range(-2.5f, 2.5f);
-
-            if (Player.Score == 20 && hasRanOnce == false)
-            {
-                Spawn();
-                hasRanOnce = true;
-            }
-
-            if (Player.Score == 50 && hasRanTwice == false)
-            {
-                Spawn();
-                hasRanTwice = true;
-            } */
-}
-
-public class SlowCoin : CoinType
+/* public virtual void Instant()
 {
-    
-}
+    bool hasRanOnce = false;
+    bool hasRanTwice = false;
+    float Xspawn = Random.Range(-6f, 6f);
+    float Yspawn = Random.Range(-2.5f, 2.5f);
 
-public class TimeCoin : CoinType
-{
-    public GameObject timecoin;
-    
-    public override void Setup()
+    if (Player.Score == 20 && hasRanOnce == false)
     {
-        timecoin = GameObject.Find("TimeCoin");
+        Spawn();
+        hasRanOnce = true;
     }
-    
-}
+
+    if (Player.Score == 50 && hasRanTwice == false)
+    {
+        Spawn();
+        hasRanTwice = true;
+    }
+} */

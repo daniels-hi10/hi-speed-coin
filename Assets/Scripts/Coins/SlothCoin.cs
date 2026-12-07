@@ -1,46 +1,29 @@
 using UnityEngine;
 
-public class AddCoin : Coin
+public class SlothCoin : Coin
 {
-    public float AddTimer;
     public float SpawnTimer;
-    public GameObject timecoin;
+    public float SlothTimer;
+    public GameObject slothcoin;
     public Coin coin;
     public SpriteRenderer sr;
     public bool CanSpawn;
     public bool Contacted;
-    
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
     public override void Setup()
     {
         base.Setup();
+        Teleport();
         SpawnTimer = Random.Range(3f, 7f);
+        SlothTimer = 2f;
         coin = GameObject.FindWithTag("Collectible").GetComponent<Coin>();
         sr = GetComponent<SpriteRenderer>();
         sr.enabled = false;
         CanSpawn = false;
         Contacted = true;
     }
-    
-    /* void Spawn()
-    {
-        float Range = 5f;
-        float Xspawn = Random.Range(-6f, 6f);
-        float Yspawn = Random.Range(-2.5f, 2.5f); 
-        float Distance = Vector2.Distance(new Vector2(Xspawn,Yspawn), coin.transform.position);
 
-        while (Distance < Range)
-        {
-            Debug.Log("X: "+ Time.time);
-            Xspawn = Random.Range(-6f, 6f);
-            Yspawn = Random.Range(-2.5f, 2.5f);
-            Distance = Vector2.Distance(new Vector2(Xspawn,Yspawn), coin.transform.position);
-        }
-        
-        float Xspawn = Random.Range(-6f, 6f);
-        float Yspawn = Random.Range(-2.5f, 2.5f);
-        Instantiate(timecoin, new Vector3(Distance, 0f), Quaternion.identity);
-    } */
-    
+    // Update is called once per frame
     public override void OnCollect()
     {
         if (Contacted == false)
@@ -49,8 +32,10 @@ public class AddCoin : Coin
             CanSpawn = false;
             Contacted = true;
             SpawnTimer = Random.Range(3f, 7f);
+            SlothTimer = 2f;
+            Debug.Log(SlothTimer);
             player.UpScore();
-            Player.Life = Player.Life + 3f;
+            Player.Speed = 15;
             sr.enabled = false;
         }
     }
@@ -72,7 +57,6 @@ public class AddCoin : Coin
                 Yspawn = Random.Range(-2.5f, 2.5f);
                 Distance = Vector2.Distance(new Vector2(Xspawn, Yspawn), player.transform.position);
             }
-
             transform.position = new Vector3(Xspawn, Yspawn, 0f);
         }
     }
@@ -81,11 +65,18 @@ public class AddCoin : Coin
     void Update()
     {
         SpawnTimer -= Time.deltaTime;
+        SlothTimer -= Time.deltaTime;
+
         if (SpawnTimer <= 0)
         {
             CanSpawn = true;
             Contacted = false;
             sr.enabled = true;
+        }
+        
+        if (SlothTimer <= 0)
+        {
+            Player.Speed = 35f;
         }
     }
 }
