@@ -51,10 +51,23 @@ public class Coin : MonoBehaviour
 
 public class Antic : Coin
 {
-    //private float SpawnTimer;
-    //private int Spawns;
     public GameObject anticoin;
 
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        GameObject CollidedObject = other.gameObject;
+        if (CollidedObject.CompareTag("Player"))
+        {
+            Teleport();
+            Player.Score--;
+            player.UpScore();
+            Debug.Log("spawn anticoin in new location");
+        }
+    }
+}
+
+//private float SpawnTimer;
+//private int Spawns;
     /* private void Start()
     {
         SpawnTimer = 4f;
@@ -74,22 +87,11 @@ public class Antic : Coin
             SpawnTimer = 4f;
         }
     } */
-    void Spawn()
+    /* void Spawn()
     {
         float Xspawn = Random.Range(-6f, 6f);
         float Yspawn = Random.Range(-2.5f, 2.5f);
         Instantiate(anticoin, new Vector3(Xspawn, Yspawn, 0f), Quaternion.identity);
-    }
+    } */
 
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        GameObject CollidedObject = other.gameObject;
-        if (CollidedObject.CompareTag("Player"))
-        {
-            Spawn();
-            Player.Score--;
-            player.UpScore();
-            Debug.Log("spawn anticoin in new location");
-        }
-    }
-}
+ 

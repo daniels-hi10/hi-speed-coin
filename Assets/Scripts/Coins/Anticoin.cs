@@ -8,12 +8,14 @@ public class Anticoin : Coin
     public float Timer;
     // public int spawns;
     public Coin coin;
+    public int TotalCount;
     
     public override void Setup()
     {
         base.Setup();
         Teleport();
         Timer = 1.5f;
+        TotalCount = 0;
         coin = GameObject.FindWithTag("Collectible").GetComponent<Coin>();
     }
     
@@ -23,6 +25,7 @@ public class Anticoin : Coin
         base.Teleport();
         Player.Score--;
         player.UpScore();
+        TotalCount++;
     }
 
     void Update()
@@ -43,6 +46,8 @@ public class Pellet : Anticoin
     public Rigidbody2D rb;
     public SpriteRenderer sr;
 
+    public int count;
+
     public override void Setup()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -51,7 +56,11 @@ public class Pellet : Anticoin
 
     public override void Teleport()
     {
-        
+        if (count < TotalCount)
+        {
+            count = TotalCount;
+        }
+        TotalCount++;
     }
     
     void SpawnPellet()
