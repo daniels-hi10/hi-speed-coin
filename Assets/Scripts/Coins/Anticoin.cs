@@ -23,7 +23,7 @@ public class Anticoin : Coin
     {
         base.OnCollect();
         base.Teleport();
-        Player.Score--;
+        Player.Life--;
         player.UpScore();
         TotalCount++;
     }
@@ -36,7 +36,13 @@ public class Anticoin : Coin
             // Spawn();
             Teleport();
             Timer = 1.5f;
+            PelletMovement();
         }
+    }
+
+    public virtual void PelletMovement()
+    {
+
     }
 }
 
@@ -46,25 +52,39 @@ public class Pellet : Anticoin
     public Rigidbody2D rb;
     public SpriteRenderer sr;
 
-    public int count;
+    public Vector2 pos;
+
+    public GameObject topPellet;
+    public GameObject centerPellet; public GameObject bottomPellet;
+
+    // public float DistToPlayer;
 
     public override void Setup()
     {
         rb = GetComponent<Rigidbody2D>();
         sr = GetComponent<SpriteRenderer>();
+        
+        pos = anticoin.transform.position;
     }
 
     public override void Teleport()
     {
-        if (count < TotalCount)
-        {
-            count = TotalCount;
-        }
-        TotalCount++;
+        base.Teleport();
+        SpawnPellets();
     }
     
-    void SpawnPellet()
+    void SpawnPellets()
     {
+        Instantiate(topPellet, pos, Quaternion.identity);
+        Instantiate(centerPellet, pos, Quaternion.identity);
+        Instantiate(bottomPellet, pos, Quaternion.identity);
+    }
+
+    public override void PelletMovement()
+    {
+        float DistanceToPlayer = Vector2.Distance(pos, player.transform.position);
+        
+        // pos += 
         
     }
 }

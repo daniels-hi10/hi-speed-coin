@@ -1,21 +1,22 @@
 using UnityEngine;
 
-public class AntiPellet : Anticoin
+public class AntiPellets : Pellet
 {
-    public GameObject anticoin;
-
-    public bool HasTeleported;
+    /* public GameObject pellette;
+    float DistanceToPlayer = Vector2.Distance(pellette.transform.position)
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public override void Setup()
     {
         base.Setup();
-        HasTeleported = false;
-        // anticoin = GameObject.FindWithTag("Hazard").GetComponent<Anticoin>();
     }
 
+    void PelletMovement()
+    {
+        
+    }
     // Update is called once per frame
     void Update()
     {
         
-    }
+    } */
 }

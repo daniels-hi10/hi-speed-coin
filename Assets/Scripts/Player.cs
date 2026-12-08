@@ -19,7 +19,7 @@ public class Player : MonoBehaviour
     {
         Speed = 35;
         Score = 0;
-        Life = 16;
+        Life = 31;
 
         rb = GetComponent<Rigidbody2D>();
         scoreText.text = "Score: " + Score;
