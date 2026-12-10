@@ -8,14 +8,12 @@ public class Anticoin : Coin
     public float Timer;
     // public int spawns;
     public Coin coin;
-    public int TotalCount;
     
     public override void Setup()
     {
         base.Setup();
         Teleport();
         Timer = 1.5f;
-        TotalCount = 0;
         coin = GameObject.FindWithTag("Collectible").GetComponent<Coin>();
     }
     
@@ -25,9 +23,8 @@ public class Anticoin : Coin
         base.Teleport();
         Player.Life--;
         player.UpScore();
-        TotalCount++;
     }
-
+    
     void Update()
     {
         Timer -= Time.deltaTime;
@@ -36,17 +33,25 @@ public class Anticoin : Coin
             // Spawn();
             Teleport();
             Timer = 1.5f;
-            PelletMovement();
+            // PelletMovement();
         }
     }
-
-    public virtual void PelletMovement()
+    
+    /* public void SpawnPellets()
     {
+        AntiPellet t = Instantiate(topPellet, pos, Quaternion.identity);
+        AntiPellet cL = Instantiate(centerPelletLeft, pos, Quaternion.identity);
+        AntiPellet cR = Instantiate(centerPelletRight, pos, Quaternion.identity);
+        AntiPellet b = Instantiate(bottomPellet, pos, Quaternion.identity);
 
-    }
+        t.rb.linearVelocity = new Vector2(0, 1);
+        cL.rb.linearVelocity = new Vector2(-1, 0);
+        cR.rb.linearVelocity = new Vector2(1, 0);
+        b.rb.linearVelocity = new Vector2(0, -1);
+    } */
 }
 
-public class Pellet : Anticoin
+/* public class Pellet : Anticoin
 {
     public GameObject anticoin;
     public Rigidbody2D rb;
@@ -55,7 +60,9 @@ public class Pellet : Anticoin
     public Vector2 pos;
 
     public GameObject topPellet;
-    public GameObject centerPellet; public GameObject bottomPellet;
+    public GameObject centerPelletLeft;
+    public GameObject centerPelletRight;
+    public GameObject bottomPellet;
 
     // public float DistToPlayer;
 
@@ -76,18 +83,16 @@ public class Pellet : Anticoin
     void SpawnPellets()
     {
         Instantiate(topPellet, pos, Quaternion.identity);
-        Instantiate(centerPellet, pos, Quaternion.identity);
+        Instantiate(centerPelletLeft, pos, Quaternion.identity);
+        Instantiate(centerPelletRight, pos, Quaternion.identity);
         Instantiate(bottomPellet, pos, Quaternion.identity);
     }
 
     public override void PelletMovement()
     {
-        float DistanceToPlayer = Vector2.Distance(pos, player.transform.position);
-        
-        // pos += 
         
     }
-}
+} */
 
 
 

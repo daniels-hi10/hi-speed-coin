@@ -12,6 +12,16 @@ public class Coin : MonoBehaviour
         Setup();
     }
 
+    void Update()
+    {
+        Instanti();
+    }
+
+    public virtual void Instanti()
+    {
+        
+    }
+    
     public virtual void Setup()
     {
         player = GameObject.Find("Player").GetComponent<Player>();
@@ -49,7 +59,7 @@ public class Coin : MonoBehaviour
     }
 }
 
-public class Antic : Coin
+/* public class Antic : Coin
 {
     public GameObject anticoin;
 
@@ -64,7 +74,7 @@ public class Antic : Coin
             Debug.Log("spawn anticoin in new location");
         }
     }
-}
+} */
 
 //private float SpawnTimer;
 //private int Spawns;

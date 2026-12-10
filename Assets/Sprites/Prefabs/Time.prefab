@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 6777482417571355481}
   m_Layer: 0
   m_Name: Time
-  m_TagString: Untagged
+  m_TagString: Collectible
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -120,12 +120,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AddCoin
   player: {fileID: 0}
-  AddTimer: 0
   SpawnTimer: 0
   timecoin: {fileID: 0}
   coin: {fileID: 0}
   sr: {fileID: 0}
   CanSpawn: 0
+  Contacted: 0
 --- !u!61 &6777482417571355481
 BoxCollider2D:
   m_ObjectHideFlags: 0
