@@ -4,6 +4,8 @@ public class Coin : MonoBehaviour
 {
     public Player player;
     public AudioSource coinSound;
+    // private GameObject redCoin;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -24,6 +26,7 @@ public class Coin : MonoBehaviour
     public virtual void Setup()
     {
         player = GameObject.Find("Player").GetComponent<Player>();
+        //redCoin = GameObject.Find("Hazard").GetComponent<GameObject>();
     }
 
     public virtual void Teleport()
@@ -56,7 +59,15 @@ public class Coin : MonoBehaviour
     {
         // nothing
     }
+    
+    /* public virtual void Spawn()
+    {
+        float Xspawn = Random.Range(-6f, 6f);
+        float Yspawn = Random.Range(-2.5f, 2.5f);
+        Instantiate(redCoin, new Vector2(Xspawn, Yspawn), Quaternion.identity);
+    } */
 }
+
 
 
  

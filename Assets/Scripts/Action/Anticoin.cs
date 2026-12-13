@@ -11,6 +11,7 @@ public class Anticoin : Coin
     public AudioSource anticoinSound;
     public AudioClip pelletSound;
     public AudioClip hurtSound;
+    public bool CanSpawnSecond;
 
     public override void Setup()
     {
@@ -20,6 +21,7 @@ public class Anticoin : Coin
         Timer = 1.5f;
         count = 0;
         pos = transform.position;
+        CanSpawnSecond = true;
     }
 
     public override void OnCollect()
@@ -40,6 +42,12 @@ public class Anticoin : Coin
             Timer = 1.5f;
             Teleport();
             // PelletMovement();
+            SpawnRedCoin();
+        }
+
+        if (Player.Life <= 10)
+        {
+            CanSpawnSecond = false;
         }
     }
 
@@ -58,5 +66,18 @@ public class Anticoin : Coin
     {
         AntiPellet p = Instantiate(pellet, pos, Quaternion.Euler(0, 0, 0));
         anticoinSound.PlayOneShot(pelletSound);
+    }
+
+    void SpawnRedCoin()
+    {
+        if (Player.Life <= 11)
+        {
+            if (CanSpawnSecond == true)
+            {
+                float Xspawn = Random.Range(-6f, 6f);
+                float Yspawn = Random.Range(-2.5f, 2.5f);
+                Instantiate(gameObject, new Vector2(Xspawn, Yspawn), Quaternion.identity);
+            }
+        }
     }
 }
