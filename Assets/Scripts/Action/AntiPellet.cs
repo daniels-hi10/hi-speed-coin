@@ -4,9 +4,12 @@ public class AntiPellet : Coin
 {
     public Rigidbody2D rb;
     public SpriteRenderer sr;
-    public static float Speed = 10f;
+    public static float Speed = 7f;
 
     public Player target;
+    public AudioSource source;
+    public AudioClip gainPoint;
+    public AudioClip losePoint;
 
     public override void Setup()
     {
@@ -39,10 +42,14 @@ public class AntiPellet : Coin
         if (PelletAntidote.EffectActive == true)
         {
             Player.Score++;
+            if (source != null && gainPoint != null) 
+                source.PlayOneShot(gainPoint);
         }
         else
         {
-            Player.Score--;
+            Player.Score--; 
+            if (source != null && losePoint != null)
+                source.PlayOneShot(losePoint);
         }
         target.UpScore();
         Destroy(this.gameObject);

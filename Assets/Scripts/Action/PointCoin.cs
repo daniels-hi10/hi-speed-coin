@@ -12,5 +12,6 @@ public class PointCoin : Coin
         Teleport();
         Player.Score++;
         player.UpScore();
+        coinSound.Play();
     }
 }

@@ -8,8 +8,8 @@ public class PelletAntidote : Coin
     public bool CanSpawn;
     public bool Contacted;
     public float AntidoteTime;
-
     public static bool EffectActive;
+    
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public override void Setup()
@@ -38,6 +38,7 @@ public class PelletAntidote : Coin
             // player.UpScore();
             // Player.Life = Player.Life + 3f;
             sr.enabled = false;
+            coinSound.Play();
         }
     }
 

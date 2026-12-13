@@ -9,13 +9,14 @@ public class SlothCoin : Coin
     public SpriteRenderer sr;
     public bool CanSpawn;
     public bool Contacted;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public override void Setup()
     {
         base.Setup();
         Teleport();
-        SpawnTimer = Random.Range(3f, 7f);
-        SlothTimer = 2f;
+        SpawnTimer = 6f;
+        SlothTimer = 3f;
         coin = GameObject.FindWithTag("Collectible").GetComponent<Coin>();
         sr = GetComponent<SpriteRenderer>();
         sr.enabled = false;
@@ -31,12 +32,13 @@ public class SlothCoin : Coin
             Teleport();
             CanSpawn = false;
             Contacted = true;
-            SpawnTimer = Random.Range(3f, 7f);
-            SlothTimer = 2f;
+            SpawnTimer = 6f;
+            SlothTimer = 3f;
             Debug.Log(SlothTimer);
             player.UpScore();
-            AntiPellet.Speed = 5;
+            AntiPellet.Speed = 3f;
             sr.enabled = false;
+            coinSound.Play();
         }
     }
 
@@ -76,7 +78,7 @@ public class SlothCoin : Coin
         
         if (SlothTimer <= 0)
         {
-            AntiPellet.Speed = 10f;
+            AntiPellet.Speed = 7f;
         }
     }
 }

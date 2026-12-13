@@ -8,6 +8,9 @@ public class Anticoin : Coin
     public AntiPellet pellet;
     public Vector3 pos;
     public int count;
+    public AudioSource anticoinSound;
+    public AudioClip pelletSound;
+    public AudioClip hurtSound;
 
     public override void Setup()
     {
@@ -25,6 +28,7 @@ public class Anticoin : Coin
         Teleport();
         Player.Life--;
         player.UpScore();
+        anticoinSound.PlayOneShot(hurtSound);
     }
 
     void Update()
@@ -53,5 +57,6 @@ public class Anticoin : Coin
     public virtual void SpawnPellets()
     {
         AntiPellet p = Instantiate(pellet, pos, Quaternion.Euler(0, 0, 0));
+        anticoinSound.PlayOneShot(pelletSound);
     }
 }

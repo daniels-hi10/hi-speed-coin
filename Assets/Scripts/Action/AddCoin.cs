@@ -32,6 +32,7 @@ public class AddCoin : Coin
             player.UpScore();
             Player.Life = Player.Life + 3f;
             sr.enabled = false;
+            coinSound.Play();
         }
     }
 
