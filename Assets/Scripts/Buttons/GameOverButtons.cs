@@ -12,8 +12,13 @@ public class GameOverButtons : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    public void Restart()
     {
-        
+        SceneManager.LoadScene("Action");
+    }
+
+    public void MainMenu()
+    {
+        SceneManager.LoadScene("MainMenu");
     }
 }
