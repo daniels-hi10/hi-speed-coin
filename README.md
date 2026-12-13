@@ -1,3 +1,3 @@
-# Fall26HW0
+# Hi-Speed Coin
 Assignment 3 for Game Dev 2, Fall 2026
-An expansion on Assignment 0
+<br>An expansion on Assignment 0
