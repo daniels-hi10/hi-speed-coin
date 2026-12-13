@@ -121,8 +121,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Anticoin
   player: {fileID: 0}
   Timer: 0
-  anticoin: {fileID: 1069998809583960393}
-  coin: {fileID: 0}
+  pellet: {fileID: -8536704006515518110, guid: 0c98344a710304f24ad51468206e46bc, type: 3}
+  pos: {x: 0, y: 0, z: 0}
 --- !u!61 &-7750610778299806483
 BoxCollider2D:
   m_ObjectHideFlags: 0

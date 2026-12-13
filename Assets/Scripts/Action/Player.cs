@@ -2,7 +2,6 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using TMPro;
-using Unity.VisualScripting;
 
 public class Player : MonoBehaviour
 {
@@ -74,26 +73,4 @@ public class Player : MonoBehaviour
     {
         scoreText.text = "Score: " + Score;
     }
-
-    /* private void OnTriggerEnter(Collider other)
-    {
-        Coin coin = other.gameObject.GetComponent<Coin>();
-        if (coin = null) return;
-        coin.
-        /* Coin coin = other.gameObject.GetComponent<Coin>(); // +1 point upon collecting
-        if (coin != null)
-        {
-            coin.GetBumped();
-            Score++;
-            UpScore();
-        }
-
-        Anticoin anticoin = other.gameObject.GetComponent<Anticoin>(); // -1 point upon collecting
-        if (anticoin != null)
-        {
-            anticoin.GetBumped();
-            Score--;
-            UpScore();
-        }
-    } */
 }

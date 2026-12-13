@@ -21,26 +21,6 @@ public class AddCoin : Coin
         Contacted = true;
     }
     
-    /* void Spawn()
-    {
-        float Range = 5f;
-        float Xspawn = Random.Range(-6f, 6f);
-        float Yspawn = Random.Range(-2.5f, 2.5f); 
-        float Distance = Vector2.Distance(new Vector2(Xspawn,Yspawn), coin.transform.position);
-
-        while (Distance < Range)
-        {
-            Debug.Log("X: "+ Time.time);
-            Xspawn = Random.Range(-6f, 6f);
-            Yspawn = Random.Range(-2.5f, 2.5f);
-            Distance = Vector2.Distance(new Vector2(Xspawn,Yspawn), coin.transform.position);
-        }
-        
-        float Xspawn = Random.Range(-6f, 6f);
-        float Yspawn = Random.Range(-2.5f, 2.5f);
-        Instantiate(timecoin, new Vector3(Distance, 0f), Quaternion.identity);
-    } */
-    
     public override void OnCollect()
     {
         if (Contacted == false)

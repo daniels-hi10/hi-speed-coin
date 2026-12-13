@@ -1304,6 +1304,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hazard
       objectReference: {fileID: 0}
+    - target: {fileID: 3131596058911231161, guid: c9184a81d64de7644b957402a775cd9b, type: 3}
+      propertyPath: pellet
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 4903895195573532847, guid: c9184a81d64de7644b957402a775cd9b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4.9599986

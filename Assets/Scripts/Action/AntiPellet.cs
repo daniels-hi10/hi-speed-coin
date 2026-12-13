@@ -1,49 +1,50 @@
-using JetBrains.Annotations;
-using UnityEditor;
 using UnityEngine;
 
 public class AntiPellet : Coin
 {
-    public Anticoin anticoin;
     public Rigidbody2D rb;
-    public SpriteRenderer sr; // need it later for scripts
+    public SpriteRenderer sr;
+    public static float Speed = 10f;
 
-    public Vector3 pos;
-
-
-    // public float DistToPlayer;
+    public Player target;
 
     public override void Setup()
     {
-        base.Setup();
-        rb = GetComponent<Rigidbody2D>();
         sr = GetComponent<SpriteRenderer>();
-
-        pos = anticoin.transform.position;
+        rb = GetComponent<Rigidbody2D>();
+        target = GameObject.FindGameObjectWithTag("Player").GetComponent<Player>();
     }
 
-    /* public override void Teleport()
+    void Update()
     {
-        base.Teleport();
-        // anticoin.SpawnPellets();
-    } */
-    
+        AntidoteEffect();
+        Vector3 TrackingPos = Vector3.MoveTowards(transform.position, target.transform.position, Speed * Time.fixedDeltaTime);
+        rb.linearVelocity = (TrackingPos - transform.position) / Time.fixedDeltaTime;
+    }
 
-    public override void Instanti()
+    void AntidoteEffect()
     {
-        anticoin.transform.position = pos;
-
-        if (pos != anticoin.transform.position)
+        if (PelletAntidote.EffectActive == true)
         {
-            // anticoin.SpawnPellets();
-            pos = anticoin.transform.position;
+            sr.color = new Color(1f, 0.9037f, 0f, 1f);
+        }
+        else
+        {
+            sr.color = Color.red;
         }
     }
 
     public override void OnCollect()
     {
-        base.OnCollect();
-        Player.Score--;
-        Destroy(gameObject);
+        if (PelletAntidote.EffectActive == true)
+        {
+            Player.Score++;
+        }
+        else
+        {
+            Player.Score--;
+        }
+        target.UpScore();
+        Destroy(this.gameObject);
     }
 }

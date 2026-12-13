@@ -35,7 +35,7 @@ public class SlothCoin : Coin
             SlothTimer = 2f;
             Debug.Log(SlothTimer);
             player.UpScore();
-            Player.Speed = 15;
+            AntiPellet.Speed = 5;
             sr.enabled = false;
         }
     }
@@ -76,7 +76,7 @@ public class SlothCoin : Coin
         
         if (SlothTimer <= 0)
         {
-            Player.Speed = 35f;
+            AntiPellet.Speed = 10f;
         }
     }
 }

@@ -121,7 +121,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AddCoin
   player: {fileID: 0}
   SpawnTimer: 0
-  timecoin: {fileID: 0}
+  timecoin: {fileID: 1449606776222367165}
   coin: {fileID: 0}
   sr: {fileID: 0}
   CanSpawn: 0
