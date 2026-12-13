@@ -57,49 +57,5 @@ public class Coin : MonoBehaviour
     }
 }
 
-/* public class Antic : Coin
-{
-    public GameObject anticoin;
-
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        GameObject CollidedObject = other.gameObject;
-        if (CollidedObject.CompareTag("Player"))
-        {
-            Teleport();
-            Player.Score--;
-            player.UpScore();
-            Debug.Log("spawn anticoin in new location");
-        }
-    }
-} */
-
-//private float SpawnTimer;
-//private int Spawns;
-    /* private void Start()
-    {
-        SpawnTimer = 4f;
-    }
-
-    public override void Teleport()
-    {
-        base.Teleport();
-    }
-
-    private void Update()
-    {
-        SpawnTimer -= Time.deltaTime;
-        if (SpawnTimer <= 0)
-        {
-            Spawn();
-            SpawnTimer = 4f;
-        }
-    } */
-    /* void Spawn()
-    {
-        float Xspawn = Random.Range(-6f, 6f);
-        float Yspawn = Random.Range(-2.5f, 2.5f);
-        Instantiate(anticoin, new Vector3(Xspawn, Yspawn, 0f), Quaternion.identity);
-    } */
 
  
